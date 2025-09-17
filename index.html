@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTF - Earn Daily From Simple Tasks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #d1d5db;
+        }
+        .glass-effect {
+            background: rgba(31, 41, 55, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #10b981, #34d399, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hidden { display: none; }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="w-full">
+
+    <!-- Landing Page Section -->
+    <div id="landing-page">
+        <header class="fixed top-0 left-0 right-0 z-50 glass-effect">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-white">RTF</a>
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#how-it-works" class="hover:text-emerald-400 transition">How It Works</a>
+                    <a href="#levels" class="hover:text-emerald-400 transition">Levels</a>
+                    <a href="#faq" class="hover:text-emerald-400 transition">FAQ</a>
+                    <button id="landing-login-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2 rounded-lg transition">Login / Sign Up</button>
+                </nav>
+                 <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="pt-32 pb-20 text-center relative overflow-hidden bg-gray-900">
+                <div class="container mx-auto px-6 relative">
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4">
+                        Turn Your Spare Time into <span class="gradient-text">Daily Earnings</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-8">
+                        Join RTF and start earning money every day by completing simple tasks right from your phone or computer. Activate your account and unlock your earning potential.
+                    </p>
+                    <button id="landing-get-started-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition shadow-lg shadow-emerald-600/20">
+                        Get Started Today
+                    </button>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bold text-white">How It Works</h2>
+                        <p class="text-gray-400 mt-2">A simple path to daily income.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="glass-effect p-8 rounded-xl">
+                            <div class="text-5xl text-emerald-400 mb-4">1</div>
+                            <h3 class="text-xl font-bold text-white mb-2">Create Your Account</h3>
+                            <p class="text-gray-400">Quick and easy signup to get you started in minutes.</p>
+                        </div>
+                        <div class="glass-effect p-8 rounded-xl">
+                            <div class="text-5xl text-emerald-400 mb-4">2</div>
+                            <h3 class="text-xl font-bold text-white mb-2">Activate a Level</h3>
+                            <p class="text-gray-400">Activate the 5k, 10k, then 20k levels to unlock tasks.</p>
+                        </div>
+                        <div class="glass-effect p-8 rounded-xl">
+                            <div class="text-5xl text-emerald-400 mb-4">3</div>
+                            <h3 class="text-xl font-bold text-white mb-2">Complete Tasks & Earn</h3>
+                            <p class="text-gray-400">Perform simple daily tasks and watch your balance grow.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Levels Section -->
+            <section id="levels" class="py-20 bg-gray-900">
+                 <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bold text-white">Choose Your Earning Level</h2>
+                        <p class="text-gray-400 mt-2">Activate levels in order to maximize your earnings.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Level 1 -->
+                        <div class="glass-effect p-8 rounded-xl border-2 border-emerald-700 flex flex-col">
+                            <h3 class="text-2xl font-bold text-emerald-400 mb-2">RTF Starter</h3>
+                            <p class="text-4xl font-bold text-white mb-4">Ksh 5,000</p>
+                            <p class="text-gray-400 mb-6">Ideal for beginners to get a feel for the platform.</p>
+                            <ul class="space-y-2 text-gray-300 flex-grow">
+                                <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i>Access to basic tasks</li>
+                                <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i>Earn up to Ksh 350 daily</li>
+                                <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i>Min. withdrawal: Ksh 2,000</li>
+                            </ul>
+                            <button class="activate-btn-landing mt-8 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition">Activate Now</button>
+                        </div>
+                         <!-- Level 2 -->
+                        <div class="glass-effect p-8 rounded-xl border-2 border-yellow-500 flex flex-col scale-105 shadow-2xl shadow-yellow-500/10">
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-2">RTF Pro</h3>
+                            <p class="text-4xl font-bold text-white mb-4">Ksh 10,000</p>
+                            <p class="text-gray-400 mb-6">Unlock more tasks and double your potential earnings.</p>
+                            <ul class="space-y-2 text-gray-300 flex-grow">
+                                <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Access to pro-level tasks</li>
+                                <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Earn up to Ksh 650 daily</li>
+                                <li><i class="fas fa-check-circle text-yellow-500 mr-2"></i>Min. withdrawal: Ksh 3,500</li>
+                            </ul>
+                            <button class="activate-btn-landing mt-8 w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 rounded-lg transition">Activate Now</button>
+                        </div>
+                         <!-- Level 3 -->
+                        <div class="glass-effect p-8 rounded-xl border-2 border-purple-600 flex flex-col">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-2">RTF Elite</h3>
+                            <p class="text-4xl font-bold text-white mb-4">Ksh 20,000</p>
+                            <p class="text-gray-400 mb-6">For serious earners who want to maximize their daily income.</p>
+                            <ul class="space-y-2 text-gray-300 flex-grow">
+                                <li><i class="fas fa-check-circle text-purple-500 mr-2"></i>Access to all tasks</li>
+                                <li><i class="fas fa-check-circle text-purple-500 mr-2"></i>Earn up to Ksh 1,300 daily</li>
+                                <li><i class="fas fa-check-circle text-purple-500 mr-2"></i>Min. withdrawal: Ksh 6,000</li>
+                            </ul>
+                            <button class="activate-btn-landing mt-8 w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition">Activate Now</button>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+
+             <!-- FAQ Section -->
+            <section id="faq" class="py-20">
+                <div class="container mx-auto px-6 max-w-3xl">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bold text-white">Frequently Asked Questions</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="glass-effect rounded-lg p-6">
+                            <h3 class="font-bold text-white text-lg">How do I pay for activation?</h3>
+                            <p class="text-gray-400 mt-2">To activate a level, please send the activation fee to our M-Pesa Till number: <b class="text-emerald-400">0790774517</b>. After payment, click the "Activate" button in your dashboard and your level will be confirmed shortly.</p>
+                        </div>
+                        <div class="glass-effect rounded-lg p-6">
+                            <h3 class="font-bold text-white text-lg">Do I need to activate all three levels?</h3>
+                            <p class="text-gray-400 mt-2">You must activate levels in order: Starter (5k), then Pro (10k), then Elite (20k). You can stop at any level, but activating all three unlocks the maximum number of tasks and the highest earning potential.</p>
+                        </div>
+                        <div class="glass-effect rounded-lg p-6">
+                            <h3 class="font-bold text-white text-lg">What are the withdrawal minimums?</h3>
+                            <p class="text-gray-400 mt-2">The minimum withdrawal amount depends on your highest activated level. Starter: Ksh 2,000, Pro: Ksh 3,500, Elite: Ksh 6,000. You can withdraw your earnings from your user dashboard at any time once you meet the minimum.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Auth Page Section -->
+    <div id="auth-page" class="hidden min-h-screen flex items-center justify-center bg-gray-900 p-4">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-sm">
+            <h1 class="text-3xl font-bold text-center text-emerald-400 mb-6">Welcome to RTF</h1>
+            <form id="login-form">
+                <input id="auth-email" type="email" placeholder="Enter your email" class="w-full bg-gray-700 p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4" required>
+                <input id="auth-password" type="password" placeholder="Enter your password" class="w-full bg-gray-700 p-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4" required>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-3 rounded-lg transition">Login / Sign Up</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dashboard Section -->
+    <div id="dashboard-page" class="hidden min-h-screen bg-gray-900">
+         <div class="container mx-auto max-w-4xl py-8 px-4">
+            <header class="flex flex-col md:flex-row justify-between md:items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-white">Dashboard</h1>
+                    <p class="text-gray-400" id="user-email-display"></p>
+                </div>
+                <div class="bg-gray-800 p-4 rounded-lg text-center">
+                     <p class="text-gray-400 text-sm">CURRENT BALANCE</p>
+                     <p id="user-balance" class="text-3xl font-bold text-emerald-400">Ksh 0.00</p>
+                     <button id="logout-btn" class="text-sm text-red-400 hover:underline mt-1">Logout</button>
+                </div>
+            </header>
+
+            <!-- Levels Activation -->
+            <section id="dashboard-levels" class="mb-8">
+                <h2 class="text-2xl font-bold mb-4">Activation Levels</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Level 1 Card -->
+                    <div id="level-card-1" class="bg-gray-800 p-6 rounded-lg text-center">
+                        <h3 class="text-xl font-bold text-emerald-400">RTF Starter</h3>
+                        <p class="text-3xl font-bold my-2">Ksh 5,000</p>
+                        <button data-level="1" data-cost="5000" class="activate-btn w-full bg-emerald-600 text-white font-bold p-3 rounded-lg">Activate</button>
+                    </div>
+                     <!-- Level 2 Card -->
+                    <div id="level-card-2" class="bg-gray-800 p-6 rounded-lg text-center opacity-50">
+                        <h3 class="text-xl font-bold text-yellow-400">RTF Pro</h3>
+                        <p class="text-3xl font-bold my-2">Ksh 10,000</p>
+                        <button data-level="2" data-cost="10000" class="activate-btn w-full bg-yellow-500 text-white font-bold p-3 rounded-lg" disabled>Activate</button>
+                    </div>
+                     <!-- Level 3 Card -->
+                    <div id="level-card-3" class="bg-gray-800 p-6 rounded-lg text-center opacity-50">
+                        <h3 class="text-xl font-bold text-purple-400">RTF Elite</h3>
+                        <p class="text-3xl font-bold my-2">Ksh 20,000</p>
+                        <button data-level="3" data-cost="20000" class="activate-btn w-full bg-purple-600 text-white font-bold p-3 rounded-lg" disabled>Activate</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Daily Tasks -->
+                <section id="daily-tasks" class="lg:col-span-2">
+                    <h2 class="text-2xl font-bold mb-4">Your Daily Tasks</h2>
+                    <div id="tasks-container" class="bg-gray-800 p-6 rounded-lg">
+                        <div id="tasks-placeholder" class="text-center text-gray-500 py-8">
+                            <i class="fas fa-lock text-4xl mb-4"></i>
+                            <p>Activate the Starter level to unlock your first daily tasks.</p>
+                        </div>
+                        <div id="tasks-list" class="hidden space-y-4">
+                            <!-- Tasks will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Withdrawal Section -->
+                <section id="withdrawal-section">
+                    <h2 class="text-2xl font-bold mb-4">Withdraw Earnings</h2>
+                    <div class="bg-gray-800 p-6 rounded-lg">
+                        <p class="text-gray-400">Minimum Withdrawal:</p>
+                        <p id="min-withdrawal" class="text-2xl font-bold text-white mb-4">Ksh 2,000</p>
+                        <input type="number" placeholder="Amount to withdraw" id="withdraw-amount" class="w-full bg-gray-700 p-3 rounded-lg border border-gray-600 mb-3">
+                        <button id="withdraw-btn" class="w-full bg-emerald-600 text-white font-bold p-3 rounded-lg transition" disabled>Withdraw</button>
+                    </div>
+                </section>
+            </div>
+         </div>
+    </div>
+    
+    <!-- Activation Modal -->
+    <div id="activation-modal" class="modal hidden">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md text-center">
+            <h2 id="modal-title" class="text-2xl font-bold mb-4">Activate Level</h2>
+            <p class="text-gray-400 mb-6">To activate this level, please send the activation fee to our M-Pesa Till number:</p>
+            <div class="bg-gray-900 p-4 rounded-lg mb-6">
+                <p class="text-3xl font-bold text-emerald-400 tracking-widest">0790774517</p>
+            </div>
+            <p class="text-sm text-gray-500 mb-6">Once you have sent the payment, click the button below to confirm. Your account will be updated shortly.</p>
+            <div class="flex gap-4">
+                 <button id="modal-cancel-btn" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold p-3 rounded-lg transition">Cancel</button>
+                 <button id="modal-confirm-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-3 rounded-lg transition">I Have Paid</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- PAGE ELEMENTS --- //
+            const landingPage = document.getElementById('landing-page');
+            const authPage = document.getElementById('auth-page');
+            const dashboardPage = document.getElementById('dashboard-page');
+            
+            // --- BUTTONS --- //
+            const landingLoginBtn = document.getElementById('landing-login-btn');
+            const getStartedBtn = document.getElementById('landing-get-started-btn');
+            document.querySelectorAll('.activate-btn-landing').forEach(btn => btn.addEventListener('click', () => showAuthPage()));
+            const logoutBtn = document.getElementById('logout-btn');
+            const loginForm = document.getElementById('login-form');
+            
+            // --- DASHBOARD ELEMENTS --- //
+            const userEmailDisplay = document.getElementById('user-email-display');
+            const userBalanceDisplay = document.getElementById('user-balance');
+            const levelsContainer = document.getElementById('dashboard-levels');
+            const tasksPlaceholder = document.getElementById('tasks-placeholder');
+            const tasksList = document.getElementById('tasks-list');
+            const minWithdrawalDisplay = document.getElementById('min-withdrawal');
+            const withdrawAmountInput = document.getElementById('withdraw-amount');
+            const withdrawBtn = document.getElementById('withdraw-btn');
+
+            // --- MODAL ELEMENTS --- //
+            const activationModal = document.getElementById('activation-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+            const modalCancelBtn = document.getElementById('modal-cancel-btn');
+
+            // --- APP STATE --- //
+            let state = {};
+            const defaultState = {
+                loggedIn: false,
+                userEmail: null,
+                balance: 0.00,
+                activatedLevels: [],
+                taskCompletion: {} // e.g., { 'task_ad_watch': 2 }
+            };
+
+            const tasks = [
+                { id: 'ad_watch', level: 1, title: 'Watch a 30s Ad', reward: 50, limit: 4 },
+                { id: 'poll_complete', level: 1, title: 'Complete a Quick Poll', reward: 75, limit: 2 },
+                { id: 'review_write', level: 2, title: 'Write a Short Product Review', reward: 150, limit: 3 },
+                { id: 'website_test', level: 2, title: 'Test a Website Feature', reward: 200, limit: 1 },
+                { id: 'video_record', level: 3, title: 'Record a Short Video Testimonial', reward: 400, limit: 2 },
+                { id: 'survey_participate', level: 3, title: 'Participate in a 5-min Survey', reward: 500, limit: 1 },
+            ];
+
+            const withdrawalMinimums = { 1: 2000, 2: 3500, 3: 6000 };
+            
+            // --- LOCAL STORAGE FUNCTIONS --- //
+            const saveState = () => localStorage.setItem(`rtf_state_${state.userEmail}`, JSON.stringify(state));
+            const loadState = (email) => {
+                const savedState = localStorage.getItem(`rtf_state_${email}`);
+                if (savedState) {
+                    state = JSON.parse(savedState);
+                } else {
+                    state = { ...defaultState, loggedIn: true, userEmail: email };
+                }
+            };
+            
+            // --- UI UPDATE FUNCTIONS --- //
+            const updateUI = () => {
+                if (state.loggedIn) {
+                    landingPage.classList.add('hidden');
+                    authPage.classList.add('hidden');
+                    dashboardPage.classList.remove('hidden');
+                    
+                    userEmailDisplay.textContent = state.userEmail;
+                    userBalanceDisplay.textContent = `Ksh ${state.balance.toFixed(2)}`;
+                    
+                    updateLevelsUI();
+                    updateTasksUI();
+                    updateWithdrawalUI();
+
+                } else {
+                    landingPage.classList.remove('hidden');
+                    authPage.classList.add('hidden');
+                    dashboardPage.classList.add('hidden');
+                }
+            };
+
+            const updateLevelsUI = () => {
+                const level1Card = document.getElementById('level-card-1');
+                const level2Card = document.getElementById('level-card-2');
+                const level3Card = document.getElementById('level-card-3');
+                const level2Btn = level2Card.querySelector('button');
+                const level3Btn = level3Card.querySelector('button');
+
+                level1Card.querySelector('button').disabled = state.activatedLevels.includes(1);
+                level1Card.querySelector('button').textContent = state.activatedLevels.includes(1) ? 'Activated' : 'Activate';
+
+                if (state.activatedLevels.includes(1)) {
+                    level2Card.classList.remove('opacity-50');
+                    level2Btn.disabled = state.activatedLevels.includes(2);
+                    level2Btn.textContent = state.activatedLevels.includes(2) ? 'Activated' : 'Activate';
+                } else {
+                    level2Card.classList.add('opacity-50');
+                    level2Btn.disabled = true;
+                }
+
+                if (state.activatedLevels.includes(2)) {
+                    level3Card.classList.remove('opacity-50');
+                    level3Btn.disabled = state.activatedLevels.includes(3);
+                    level3Btn.textContent = state.activatedLevels.includes(3) ? 'Activated' : 'Activate';
+                } else {
+                    level3Card.classList.add('opacity-50');
+                    level3Btn.disabled = true;
+                }
+            };
+
+            const updateTasksUI = () => {
+                if (state.activatedLevels.length > 0) {
+                    tasksPlaceholder.classList.add('hidden');
+                    tasksList.classList.remove('hidden');
+                    tasksList.innerHTML = '';
+                    
+                    const availableTasks = tasks.filter(task => state.activatedLevels.includes(task.level));
+                    
+                    if (availableTasks.length === 0) {
+                        tasksList.innerHTML = '<p class="text-center text-gray-400">No tasks found. This should not happen if a level is active.</p>';
+                        return;
+                    }
+
+                    availableTasks.forEach(task => {
+                        const completedCount = state.taskCompletion[task.id] || 0;
+                        const isLimitReached = completedCount >= task.limit;
+
+                        const taskEl = document.createElement('div');
+                        taskEl.className = 'flex justify-between items-center bg-gray-700 p-3 rounded-md';
+                        taskEl.innerHTML = `
+                            <div>
+                                <p class="font-semibold">${task.title} (${completedCount}/${task.limit})</p>
+                                <p class="text-sm text-emerald-400">Reward: Ksh ${task.reward}</p>
+                            </div>
+                            <button data-task-id="${task.id}" class="complete-task-btn bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-sm">${isLimitReached ? 'Limit Reached' : 'Complete'}</button>
+                        `;
+
+                        const btn = taskEl.querySelector('.complete-task-btn');
+                        if (isLimitReached) {
+                            btn.disabled = true;
+                            btn.classList.remove('bg-emerald-500');
+                            btn.classList.add('bg-gray-500', 'cursor-not-allowed');
+                        } else {
+                             btn.addEventListener('click', () => completeTask(task));
+                        }
+                        tasksList.appendChild(taskEl);
+                    });
+                } else {
+                    tasksPlaceholder.classList.remove('hidden');
+                    tasksList.classList.add('hidden');
+                }
+            };
+            
+            const updateWithdrawalUI = () => {
+                const highestLevel = state.activatedLevels.length > 0 ? Math.max(...state.activatedLevels) : 1;
+                const minWithdrawal = withdrawalMinimums[highestLevel];
+                minWithdrawalDisplay.textContent = `Ksh ${minWithdrawal.toFixed(2)}`;
+
+                const canWithdraw = state.balance >= minWithdrawal;
+                withdrawBtn.disabled = !canWithdraw;
+                if(canWithdraw) {
+                    withdrawBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    withdrawBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            };
+
+            // --- LOGIC FUNCTIONS --- //
+            function completeTask(task) {
+                const completedCount = state.taskCompletion[task.id] || 0;
+                if (completedCount < task.limit) {
+                    state.balance += task.reward;
+                    state.taskCompletion[task.id] = completedCount + 1;
+                    saveState();
+                    updateUI();
+                }
+            }
+
+            // --- EVENT LISTENERS --- //
+            const showAuthPage = () => {
+                landingPage.classList.add('hidden');
+                authPage.classList.remove('hidden');
+            };
+            landingLoginBtn.addEventListener('click', showAuthPage);
+            getStartedBtn.addEventListener('click', showAuthPage);
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('auth-email').value;
+                loadState(email);
+                updateUI();
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to logout?')) {
+                    const email = state.userEmail;
+                    localStorage.removeItem(`rtf_state_${email}`);
+                    state = { ...defaultState };
+                    updateUI();
+                }
+            });
+
+            levelsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('activate-btn') && !e.target.disabled) {
+                    const level = parseInt(e.target.dataset.level);
+                    const cost = parseInt(e.target.dataset.cost);
+                    
+                    modalTitle.textContent = `Activate Level ${level} for Ksh ${cost}`;
+                    activationModal.classList.remove('hidden');
+
+                    modalConfirmBtn.onclick = () => {
+                        if (!state.activatedLevels.includes(level)) {
+                           state.activatedLevels.push(level);
+                           saveState();
+                           updateUI();
+                        }
+                        activationModal.classList.add('hidden');
+                    };
+                }
+            });
+
+            modalCancelBtn.addEventListener('click', () => activationModal.classList.add('hidden'));
+
+            withdrawBtn.addEventListener('click', () => {
+                const amount = parseFloat(withdrawAmountInput.value);
+                const highestLevel = state.activatedLevels.length > 0 ? Math.max(...state.activatedLevels) : 1;
+                const minWithdrawal = withdrawalMinimums[highestLevel];
+
+                if (isNaN(amount) || amount <= 0) {
+                    alert("Please enter a valid amount.");
+                    return;
+                }
+                if (amount > state.balance) {
+                    alert("Withdrawal amount cannot be greater than your balance.");
+                    return;
+                }
+                if (amount < minWithdrawal) {
+                    alert(`The minimum withdrawal for your level is Ksh ${minWithdrawal}.`);
+                    return;
+                }
+
+                alert(`Withdrawal of Ksh ${amount.toFixed(2)} is being processed. This is a simulation.`);
+                state.balance -= amount;
+                withdrawAmountInput.value = '';
+                saveState();
+                updateUI();
+            });
+
+            // --- INITIALIZATION --- //
+            const initialEmailCheck = localStorage.getItem('rtf_last_user');
+            if(initialEmailCheck) {
+                 loadState(initialEmailCheck);
+            } else {
+                state = {...defaultState};
+            }
+            updateUI();
+        });
+    </script>
+</body>
+</html>
+
